@@ -1,0 +1,31 @@
+EEG Motor Imagery Classification Metrics
+=========================================
+Model: CSP (4 components, alternate order, log variance) + LDA
+Dataset: PhysioNet EEGBCI, Subject 1, runs 4, 8, 12
+Task: imagined left vs right fist (T1 = left, T2 = right)
+Channels: FC3, FC4, C3, C1, Cz, C2, C4, CP3, CP4
+Band: 7–30 Hz
+Window: 0.5–2.5 s from imagery cue onset
+Trials: 45 (23 Left Hand, 22 Right Hand)
+
+Validation: stratified 5-fold, shuffle, seed 42
+Fold accuracy: 77.78%, 77.78%, 88.89%, 66.67%, 77.78%
+Mean CV accuracy: 77.78%
+Fold SD: 7.03%
+Majority-class baseline (same folds): 51.11%
+
+Confusion matrix (rows true, columns predicted; left then right):
+[[18  5]
+ [ 5 17]]
+
+              precision    recall  f1-score   support
+
+   Left Hand      0.783     0.783     0.783        23
+  Right Hand      0.773     0.773     0.773        22
+
+    accuracy                          0.778        45
+   macro avg      0.778     0.778     0.778        45
+weighted avg      0.778     0.778     0.778        45
+
+Artifact: model.pkl fit on all Subject 1 trials after the cross-validation above.
+Do not read predictions on Subject 1 as an independent test score.
